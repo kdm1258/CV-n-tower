@@ -16,19 +16,18 @@ def _torch_load_compat(*args, **kwargs):
     ultralytics ckpt 로드가 깨지는 문제를 우회하기 위해
     weights_only=False를 강제로 넣어주는 래퍼.
     """
-    # 우리가 학습한 ckpt는 신뢰한다고 가정하고 False로 강제
     kwargs.setdefault("weights_only", False)
     return _orig_torch_load(*args, **kwargs)
 
-# 여기서 실제로 패치 적용
+
 torch.load = _torch_load_compat
 
 from ultralytics import YOLO
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "bestV5.pt")
-CONF_THRESH = 0.4
+MODEL_PATH = os.path.join(BASE_DIR, "best (3).pt")
+CONF_THRESH = 0.3
 IOU_THRESH = 0.3
 
 def parse_args():
